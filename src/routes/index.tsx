@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Camera, FileText, MapPin, Smartphone } from "lucide-react";
+import { CreditCard, FilePlus, FileWarning, Search } from "lucide-react";
 import { ShieldLogo } from "@/components/AppShell";
 
 export const Route = createFileRoute("/")({
@@ -16,17 +16,17 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const steps = [
-  { icon: FileText, title: "ព័ត៌មានផ្ទាល់ខ្លួន", text: "ឈ្មោះ ថ្ងៃខែឆ្នាំកំណើត លេខអត្តសញ្ញាណប័ណ្ណ" },
-  { icon: MapPin, title: "ព័ត៌មានអត្តសញ្ញាណប័ណ្ណបាត់", text: "ទីកន្លែង កាលបរិច្ឆេទ និងមូលហេតុ" },
-  { icon: Smartphone, title: "ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ", text: "បញ្ចូលលេខកូដ OTP ដែលបានផ្ញើ" },
-  { icon: Camera, title: "ផ្ទៀងផ្ទាត់មុខដោយ AI", text: "ប្រៀបធៀបជាមួយកំណត់ត្រារដ្ឋាភិបាល" },
-];
+const tiles = [
+  { to: "/report", icon: FileWarning, title: "រាយការណ៍", text: "រាយការណ៍ប័ណ្ណបាត់ ៤ ជំហាន" },
+  { to: "/tracking", icon: Search, title: "តាមដាន", text: "មើលស្ថានភាពសំណើ" },
+  { to: "/request", icon: FilePlus, title: "ស្នើសុំប័ណ្ណថ្មី", text: "ប្រើព័ត៌មានដែលមានស្រាប់" },
+  { to: "/card", icon: CreditCard, title: "ប័ណ្ណរបស់ខ្ញុំ", text: "អត្តសញ្ញាណប័ណ្ណឌីជីថល" },
+] as const;
 
 function Index() {
   return (
     <div>
-      <section className="bg-hero px-5 pb-10 pt-6 text-primary-foreground">
+      <section className="bg-hero px-5 pb-14 pt-6 text-primary-foreground">
         <ShieldLogo />
         <h1 className="mt-8 text-2xl font-bold leading-relaxed">
           រាយការណ៍អត្តសញ្ញាណប័ណ្ណជាតិបាត់ ដោយសុវត្ថិភាព និងងាយស្រួល
@@ -36,28 +36,22 @@ function Index() {
           <Link to="/report" className="rounded-xl bg-teal py-3 text-center font-semibold text-teal-foreground">
             ចាប់ផ្តើមរាយការណ៍
           </Link>
-          <Link to="/account" className="rounded-xl border border-primary-foreground/40 py-3 text-center font-semibold">
+          <Link to="/tracking" className="rounded-xl border border-primary-foreground/40 py-3 text-center font-semibold">
             មើលស្ថានភាពសំណើ
           </Link>
         </div>
       </section>
-      <section className="px-5 py-8">
-        <h2 className="text-lg font-bold">ដំណើរការ ៤ ជំហាន</h2>
-        <div className="mt-4 grid gap-3">
-          {steps.map((s, i) => (
-            <div key={s.title} className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <s.icon className="size-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">ជំហានទី {i + 1}</p>
-                <p className="font-semibold">{s.title}</p>
-                <p className="text-sm text-muted-foreground">{s.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <section className="-mt-6 grid grid-cols-2 gap-3 px-5">
+        {tiles.map((t, i) => (
+          <Link key={t.to} to={t.to} className="rounded-2xl border bg-card p-4 shadow-sm">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><t.icon className="size-5" /></div>
+            <p className="mt-3 text-xs text-muted-foreground">{i + 1}</p>
+            <p className="font-semibold">{t.title}</p>
+            <p className="text-xs text-muted-foreground">{t.text}</p>
+          </Link>
+        ))}
       </section>
+      <div className="h-8" />
       <footer className="mx-5 rounded-2xl bg-primary p-5 text-sm text-primary-foreground">
         <p className="font-semibold">LostID Link</p>
         <p className="mt-1 opacity-80">© 2026 រក្សាសិទ្ធិគ្រប់យ៉ាង</p>

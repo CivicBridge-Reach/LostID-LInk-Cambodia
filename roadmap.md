@@ -1,4 +1,4 @@
 # Roadmap
 
-- [x] Four-steps Khmer image: marked-area removal — stopped at the user's request ("it was my mistake"); the original image was never modified
-- [x] Homepage: revised as a mobile app mockup (Khmer), keeping the current sections and adding app-style bottom navigation
+- [x] Clickable LostID Link demo (Khmer): home with 4 tiles, 4-step report, tracking with 7-day notice, new card request, verify/pickup stages, flippable card with personal info
+- [ ] Real SMS codes, face check and saved reports (waits on the user wanting a real version)

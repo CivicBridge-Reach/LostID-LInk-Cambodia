@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { FileWarning, Home, Phone, User } from "lucide-react";
+import { CreditCard, Home, Phone, Search } from "lucide-react";
 import type { ReactNode } from "react";
 
 const tabs = [
   { to: "/", label: "ទំព័រដើម", icon: Home },
-  { to: "/report", label: "រាយការណ៍", icon: FileWarning },
-  { to: "/account", label: "គណនី", icon: User },
+  { to: "/tracking", label: "តាមដាន", icon: Search },
+  { to: "/card", label: "ប័ណ្ណ", icon: CreditCard },
   { to: "/contact", label: "ទំនាក់ទំនង", icon: Phone },
 ] as const;
 

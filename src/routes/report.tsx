@@ -4,6 +4,7 @@ import { ArrowLeft, Camera, CheckCircle2, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { setDemo } from "@/lib/demo-store";
 
 export const Route = createFileRoute("/report")({
   head: () => ({
@@ -42,6 +43,7 @@ function Report() {
       (step === 2 && f.code.length !== 6);
     if (missing) return setError(step === 2 ? "សូមបញ្ចូលលេខកូដ ៦ ខ្ទង់" : "សូមបំពេញព័ត៌មានដែលចាំបាច់");
     setError("");
+    if (step === 3) { const { code: _c, ...person } = f; setDemo({ person, stage: 0 }); }
     setStep(step + 1);
   }
 
@@ -50,9 +52,8 @@ function Report() {
       <div className="flex flex-col items-center px-6 pt-20 text-center">
         <CheckCircle2 className="size-20 text-teal" />
         <h1 className="mt-4 text-xl font-bold">បានដាក់ស្នើរបាយការណ៍ដោយជោគជ័យ</h1>
-        <p className="mt-2 text-muted-foreground">លេខយោងរបស់អ្នក</p>
-        <p className="mt-1 rounded-xl bg-muted px-4 py-2 font-mono text-lg font-bold">LID-2026-00123</p>
-        <Link to="/account" className="mt-8 w-full rounded-xl bg-primary py-3 font-semibold text-primary-foreground">
+        <p className="mt-2 text-muted-foreground">យើងនឹងជួយស្វែងរកអត្តសញ្ញាណប័ណ្ណរបស់អ្នក។ សូមតាមដានស្ថានភាពនៅទំព័រតាមដាន។</p>
+        <Link to="/tracking" className="mt-8 w-full rounded-xl bg-primary py-3 font-semibold text-primary-foreground">
           មើលស្ថានភាពសំណើ
         </Link>
       </div>
