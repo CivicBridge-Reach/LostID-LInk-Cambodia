@@ -1,17 +1,29 @@
 # AI and Development Tool Disclosure
 
-## Development assistance
+## Tools used during development
 
-This project was developed with assistance from Lovable, an AI-assisted application development platform. The repository also includes project configuration associated with that development workflow.
+LostID Link Cambodia was developed with assistance from the following tools:
 
-AI assistance may have been used to help generate or refine application code, interface components, styling and development materials. The team remains responsible for reviewing, testing and understanding the submitted work.
+- **ChatGPT (OpenAI):** Used by the team for project planning, brainstorming, research assistance, organizing the proposed user journey and system concepts, and preparing project documentation.
+- **Lovable:** Used to help create and develop the initial application prototype.
+- **Bolt:** Used to further build, refine and adjust the application prototype.
+
+These tools supported the team's work; they did not replace the team's decision-making. The project team directed the development process, selected the proposed features, reviewed outputs, and remains responsible for the final project and its presentation.
 
 ## AI functionality shown in the prototype
 
-The report flow includes a screen labelled as AI face verification. In the current code, this is only a timed visual animation and a simulated success state. It does not run an AI model, capture or analyze a face, compare biometric features, or verify information against government records.
+The report flow includes a screen labelled as AI face verification. In the current prototype, this is only a timed visual animation with a simulated success state. It does not run an AI model, capture or analyze a face, compare biometric features, or verify a person's identity against government records.
 
-Do not describe this screen as a working AI identity-verification system.
+Phone OTP, case tracking and other workflow elements are also simulated where indicated in the prototype. They should not be presented as live services.
 
-## Team responsibility
+## Team responsibility and transparency
 
-Before submission or deployment, the team should review all AI-assisted output, verify factual and legal claims, test the application, and disclose any additional AI tools or generated assets actually used by the team. Update this file if the development process changes.
+The team is responsible for reviewing and testing AI-assisted outputs and verifying factual, technical and legal claims. This disclosure should be updated if additional AI tools or AI-powered features are introduced.
+
+## Live demonstration
+
+The team plans to add a live demonstration link after the demo is completed and approved for sharing. No live-demo URL is published here yet.
+
+## Service status
+
+LostID Link Cambodia is a demonstration prototype, not an official Cambodian government service. Any future deployment involving real identity information would require appropriate authorization, legal and privacy review, security safeguards, and validated integration with the responsible authorities.
