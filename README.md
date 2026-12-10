@@ -109,4 +109,4 @@ This is an early-stage, interactive proof of concept. The interface demonstrates
 
 ## Built with
 
-The project was developed with assistance from [Lovable](https://lovable.dev). See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) for the development-tool disclosure.
+The project was developed with assistance from [ChatGPT](https://chatgpt.com/) for planning and documentation, [Lovable](https://lovable.dev) for the initial application prototype, and [Bolt](https://bolt.new/) for further prototype development and refinement. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) for details.
