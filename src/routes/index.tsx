@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CreditCard, FilePlus, FileWarning, Search } from "lucide-react";
+import { CreditCard, FilePlus, FileWarning, Search, ShieldCheck } from "lucide-react";
 import { ShieldLogo } from "@/components/AppShell";
 
 export const Route = createFileRoute("/")({
@@ -26,22 +26,19 @@ const tiles = [
 function Index() {
   return (
     <div>
-      <section className="bg-hero px-5 pb-14 pt-6 text-primary-foreground">
+      <section className="bg-hero px-5 pb-8 pt-6 text-primary-foreground">
         <ShieldLogo />
         <h1 className="mt-8 text-2xl font-bold leading-relaxed">
           រាយការណ៍អត្តសញ្ញាណប័ណ្ណជាតិបាត់ ដោយសុវត្ថិភាព និងងាយស្រួល
         </h1>
         <p className="mt-3 text-sm opacity-90">បញ្ចប់ការរាយការណ៍ក្នុង ៤ ជំហាន ដោយមិនចាំបាច់ធ្វើដំណើរ។</p>
-        <div className="mt-6 grid gap-3">
-          <Link to="/report" className="rounded-xl bg-teal py-3 text-center font-semibold text-teal-foreground">
-            ចាប់ផ្តើមរាយការណ៍
-          </Link>
-          <Link to="/tracking" className="rounded-xl border border-primary-foreground/40 py-3 text-center font-semibold">
-            មើលស្ថានភាពសំណើ
-          </Link>
+        <div aria-hidden="true" className="mt-6 flex items-center justify-center gap-5 py-4 text-teal">
+          <span className="h-px w-16 bg-primary-foreground/25" />
+          <ShieldCheck className="size-14" strokeWidth={1.5} />
+          <span className="h-px w-16 bg-primary-foreground/25" />
         </div>
       </section>
-      <section className="-mt-6 grid grid-cols-2 gap-3 px-5">
+      <section className="grid grid-cols-2 gap-3 px-5 pt-5">
         {tiles.map((t, i) => (
           <Link key={t.to} to={t.to} className="rounded-2xl border bg-card p-4 shadow-sm">
             <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><t.icon className="size-5" /></div>

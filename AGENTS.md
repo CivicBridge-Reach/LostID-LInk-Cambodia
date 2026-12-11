@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Demo state (reported person, request stage) lives in src/lib/demo-store.ts in memory only; it's a clickable prototype with no backend yet.
+- The replacement-request route shows an empty state at stage 0 and advances only on explicit submission; opening the page must not change the user's progress.

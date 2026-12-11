@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CalendarDays, CheckCircle2, FilePlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { setDemo, useDemo } from "@/lib/demo-store";
 
 export const Route = createFileRoute("/request")({
@@ -17,11 +17,33 @@ export const Route = createFileRoute("/request")({
   component: RequestPage,
 });
 
-function RequestPage() {
+export function RequestPage() {
   const { stage, person } = useDemo();
-  useEffect(() => {
-    if (stage === 0) setDemo({ stage: 1 });
-  }, [stage]);
+  if (stage === 0) {
+    return (
+      <div className="px-5 pt-6">
+        <h1 className="text-xl font-bold leading-relaxed">ស្នើសុំអត្តសញ្ញាណប័ណ្ណថ្មី</h1>
+        <div className="mt-10 flex flex-col items-center text-center">
+          <div aria-hidden="true" className="relative flex size-28 items-center justify-center rounded-full bg-primary/5 text-primary">
+            <FilePlus className="size-14" strokeWidth={1.5} />
+            <CalendarDays className="absolute bottom-1 right-0 size-9 rounded-md bg-background p-1 text-teal" />
+          </div>
+          <h2 className="mt-6 text-lg font-bold leading-relaxed">អ្នកមិនទាន់បានដាក់សំណើនៅឡើយទេ</h2>
+          <p className="mt-3 text-sm leading-loose text-muted-foreground">
+            តើអ្នកចង់ស្នើសុំអត្តសញ្ញាណប័ណ្ណថ្មីមែនទេ? ព័ត៌មានដែលអ្នកបានបំពេញរួចនឹងត្រូវប្រើសម្រាប់សំណើនេះ។ បន្ទាប់ពីដាក់សំណើ អ្នកអាចតាមដានស្ថានភាព និងព័ត៌មានអំពីការណាត់ជួបដើម្បីផ្ទៀងផ្ទាត់អត្តសញ្ញាណដោយផ្ទាល់។
+          </p>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-3">
+          <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal py-3">
+            <Link to="/">មិនទាន់ស្នើសុំ</Link>
+          </Button>
+          <Button onClick={() => setDemo({ stage: 1 })} className="h-auto min-h-12 whitespace-normal py-3">
+            <FilePlus /> ស្នើសុំឥឡូវនេះ
+          </Button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="px-5 pt-6">
       <h1 className="text-xl font-bold">ស្នើសុំអត្តសញ្ញាណប័ណ្ណថ្មី</h1>
