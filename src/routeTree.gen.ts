@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CardRouteImport } from './routes/card'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as RequestRouteImport } from './routes/request'
@@ -19,11 +18,6 @@ import { Route as TrackingRouteImport } from './routes/tracking'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CardRoute = CardRouteImport.update({
-  id: '/card',
-  path: '/card',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -49,7 +43,6 @@ const TrackingRoute = TrackingRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/card': typeof CardRoute
   '/contact': typeof ContactRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
@@ -57,7 +50,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/card': typeof CardRoute
   '/contact': typeof ContactRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
@@ -66,7 +58,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/card': typeof CardRoute
   '/contact': typeof ContactRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
@@ -74,22 +65,14 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/card' | '/contact' | '/report' | '/request' | '/tracking'
+  fullPaths: '/' | '/contact' | '/report' | '/request' | '/tracking'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/card' | '/contact' | '/report' | '/request' | '/tracking'
-  id:
-    | '__root__'
-    | '/'
-    | '/card'
-    | '/contact'
-    | '/report'
-    | '/request'
-    | '/tracking'
+  to: '/' | '/contact' | '/report' | '/request' | '/tracking'
+  id: '__root__' | '/' | '/contact' | '/report' | '/request' | '/tracking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CardRoute: typeof CardRoute
   ContactRoute: typeof ContactRoute
   ReportRoute: typeof ReportRoute
   RequestRoute: typeof RequestRoute
@@ -103,13 +86,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/card': {
-      id: '/card'
-      path: '/card'
-      fullPath: '/card'
-      preLoaderRoute: typeof CardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -145,7 +121,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CardRoute: CardRoute,
   ContactRoute: ContactRoute,
   ReportRoute: ReportRoute,
   RequestRoute: RequestRoute,

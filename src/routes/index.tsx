@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CreditCard, FilePlus, FileWarning, Search, ShieldCheck } from "lucide-react";
+import { FilePlus, FileWarning, Search, ShieldCheck } from "lucide-react";
 import { ShieldLogo } from "@/components/AppShell";
 
 export const Route = createFileRoute("/")({
@@ -20,7 +20,6 @@ const tiles = [
   { to: "/report", icon: FileWarning, title: "រាយការណ៍", text: "រាយការណ៍ប័ណ្ណបាត់ ៤ ជំហាន" },
   { to: "/tracking", icon: Search, title: "តាមដាន", text: "មើលស្ថានភាពសំណើ" },
   { to: "/request", icon: FilePlus, title: "ស្នើសុំប័ណ្ណថ្មី", text: "ប្រើព័ត៌មានដែលមានស្រាប់" },
-  { to: "/card", icon: CreditCard, title: "ប័ណ្ណរបស់ខ្ញុំ", text: "អត្តសញ្ញាណប័ណ្ណឌីជីថល" },
 ] as const;
 
 function Index() {
@@ -40,7 +39,7 @@ function Index() {
       </section>
       <section className="grid grid-cols-2 gap-3 px-5 pt-5">
         {tiles.map((t, i) => (
-          <Link key={t.to} to={t.to} className="rounded-2xl border bg-card p-4 shadow-sm">
+          <Link key={t.to} to={t.to} className={`rounded-2xl border bg-card p-4 shadow-sm ${i === 2 ? "col-span-2" : ""}`}>
             <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><t.icon className="size-5" /></div>
             <p className="mt-3 text-xs text-muted-foreground">{i + 1}</p>
             <p className="font-semibold">{t.title}</p>
