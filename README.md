@@ -27,8 +27,7 @@ This repository contains a **demonstration prototype**, not an official governme
 **Important:** OTP delivery, biometric/face matching, government-record checks, report storage, official status updates and contact-message delivery are not implemented as live services. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Demo and screenshots
-
-Add the competition-approved live demo URL and screenshots here when they are ready. Do not publish real identity documents or personal information in screenshots.
+Click here for the demo: C:\Users\USER\Downloads\LostID Demo.MOV
 
 ## Technology
 
