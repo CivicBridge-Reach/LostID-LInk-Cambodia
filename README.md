@@ -27,8 +27,7 @@ This repository contains a **demonstration prototype**, not an official governme
 **Important:** OTP delivery, biometric/face matching, government-record checks, report storage, official status updates and contact-message delivery are not implemented as live services. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Demo and screenshots
-Click here for the demo: [C:\Users\USER\Downloads\LostID Demo.MOV
-](url)
+Click here for the demo:[ C:\Users\USER\Pictures\Screenshots\LostID LInk Demo.MOV](url)
 ## Technology
 
 - React 19 and TypeScript
