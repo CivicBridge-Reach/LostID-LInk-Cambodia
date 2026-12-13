@@ -19,7 +19,7 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.routesById).not.toHaveProperty("/card");
-    for (const path of ["/", "/report", "/tracking", "/request", "/contact"]) {
+    for (const path of ["/", "/report", "/tracking", "/request", "/contact", "/emergency-pass"]) {
       expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
     }
   });

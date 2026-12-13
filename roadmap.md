@@ -5,4 +5,5 @@
 - [x] Remove duplicate homepage report/tracking buttons and replace them with decoration without altering tiles 1 and 2
 - [x] Remove My Card from the homepage, bottom navigation, and available pages
 - [x] Capture and inspect the updated Khmer homepage sample
+- [x] Add and verify tile 4 and a Khmer dummy-card-only emergency-pass page without changing existing flows
 - [ ] Real SMS codes, face check and saved reports (waits on the user wanting a real version)

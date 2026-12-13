@@ -33,3 +33,4 @@ use the editor.
 - Demo state (reported person, request stage) lives in src/lib/demo-store.ts in memory only; it's a clickable prototype with no backend yet.
 - The replacement-request route shows an empty state at stage 0 and advances only on explicit submission; opening the page must not change the user's progress.
 - Remove a retired feature's route together with its navigation links so it cannot remain accessible by a direct URL.
+- The emergency-pass route is a static, Khmer dummy-card illustration with no request or issuance actions; it must not read or mutate demo progress.
