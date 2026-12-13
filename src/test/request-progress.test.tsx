@@ -25,7 +25,7 @@ describe("Replacement request progress", () => {
   it("advances to 1 only after the user submits a replacement request", () => {
     setDemo({ stage: 0 });
     render(<><RequestPage /><Progress /></>);
-    fireEvent.click(screen.getByRole("button", { name: /សាកល្បងបន្ត/ }));
+    fireEvent.click(screen.getByRole("button", { name: /ស្នើសុំឥឡូវនេះ/ }));
     expect(screen.getByTestId("progress").textContent).toBe("1");
   });
 
