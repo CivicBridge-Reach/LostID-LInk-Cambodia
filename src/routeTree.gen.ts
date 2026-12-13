@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EmergencyPassRouteImport } from './routes/emergency-pass'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as TrackingRouteImport } from './routes/tracking'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyPassRoute = EmergencyPassRouteImport.update({
+  id: '/emergency-pass',
+  path: '/emergency-pass',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportRoute = ReportRouteImport.update({
@@ -44,6 +50,7 @@ const TrackingRoute = TrackingRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/emergency-pass': typeof EmergencyPassRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
   '/tracking': typeof TrackingRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/emergency-pass': typeof EmergencyPassRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
   '/tracking': typeof TrackingRoute
@@ -59,21 +67,32 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/emergency-pass': typeof EmergencyPassRoute
   '/report': typeof ReportRoute
   '/request': typeof RequestRoute
   '/tracking': typeof TrackingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/report' | '/request' | '/tracking'
+  fullPaths:
+    '/' | '/contact' | '/emergency-pass' | '/report' | '/request' | '/tracking'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/report' | '/request' | '/tracking'
-  id: '__root__' | '/' | '/contact' | '/report' | '/request' | '/tracking'
+  to:
+    '/' | '/contact' | '/emergency-pass' | '/report' | '/request' | '/tracking'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/emergency-pass'
+    | '/report'
+    | '/request'
+    | '/tracking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
+  EmergencyPassRoute: typeof EmergencyPassRoute
   ReportRoute: typeof ReportRoute
   RequestRoute: typeof RequestRoute
   TrackingRoute: typeof TrackingRoute
@@ -93,6 +112,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency-pass': {
+      id: '/emergency-pass'
+      path: '/emergency-pass'
+      fullPath: '/emergency-pass'
+      preLoaderRoute: typeof EmergencyPassRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/report': {
@@ -122,6 +148,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
+  EmergencyPassRoute: EmergencyPassRoute,
   ReportRoute: ReportRoute,
   RequestRoute: RequestRoute,
   TrackingRoute: TrackingRoute,
